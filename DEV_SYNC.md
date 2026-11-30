@@ -39,8 +39,8 @@
   - Background Worker: `app/api/tugas/harian/route.ts` (Cron pembaruan status cuti selesai & kirim antrean email)
 
 ## Status Saat Ini
-- **Fase Aktif:** Perbaikan Penanganan Error Unggah Dokumen (`/dokumen` & `/dokumen/organisasi`) Sudah Di-commit & Di-push ke GitHub `main` (Deploy Otomatis Vercel) — Siap Uji Online & Cek Pengaturan Neon/Vercel
-- **Fitur/Modul Aktif:** Perbaikan Bug Layar Error saat Unggah Dokumen (`2026-11-30`)
+- **Fase Aktif:** Konfigurasi Migrasi Otomatis Vercel (`vercel.json` & `prisma.config.ts`) Sudah Di-commit & Di-push ke GitHub `main` — Menunggu Build Vercel Hijau & Uji Unggah Produksi (Debugger / QA)
+- **Fitur/Modul Aktif:** Migrasi Otomatis Tabel `dokumen_berkas` di Build Vercel (`2026-11-30`)
 - **Penanggung Jawab Terakhir:** Coder (Conversation 1)
 
 ## 1. Cetak Biru & Skema Data (Diisi oleh Conversation 3 - Architect)
@@ -665,6 +665,7 @@ Sistem hak akses modular berbasis centang (checkbox) yang dapat dikelola oleh Ad
 *Daftar file yang baru dibuat/diubah dan ringkasan logika backend/sistemnya:*
 
 ### File Baru/Diubah (Perbaikan Bug Layar Error saat Unggah Dokumen — `2026-11-30`)
+- `vercel.json` & `prisma.config.ts`: Menambahkan `"buildCommand": "npx prisma generate && npx prisma migrate deploy && npm run build"` di `vercel.json` agar setiap deploy Vercel otomatis menyegarkan Prisma Client dan menerapkan migrasi database (termasuk tabel `dokumen_berkas`) ke Neon, serta menambahkan prioritas alamat koneksi langsung (`DATABASE_URL_UNPOOLED` → `DIRECT_URL` → `DATABASE_URL`) di `prisma.config.ts` agar migrasi tetap lancar meskipun `DATABASE_URL` Neon memakai koneksi `-pooler`.
 - `server/dokumen/penyimpanan.ts`: Menambahkan helper `ringkasGalatPenyimpanan()` (ringkasan aman untuk log server tanpa isi berkas maupun kunci enkripsi) dan `pesanGalatPenyimpanan()` untuk menerjemahkan galat konfigurasi (`BERKAS_KUNCI`), tabel `dokumen_berkas` belum dimigrasi (`P2021` / `42P01`), disk server terkunci (`EROFS` / `EACCES` / `EPERM` — misalnya saat `PENYIMPANAN_DOKUMEN=disk` di Vercel), serta gangguan koneksi database menjadi pesan Bahasa Indonesia yang jelas bagi pegawai/admin.
 - `server/aksi/dokumen.ts`: Membungkus alur baca berkas, enkripsi/persiapan berkas, dan transaksi database + penyimpanan isi berkas (`bacaUnggahan`, `siapkanBerkas`, `db.$transaction`, `simpanIsiBerkas`) pada `unggahDokumenPribadi` dan `unggahDokumenOrganisasi` dengan `try/catch`, mencatat detail aman ke log server (`console.error`), dan mengembalikan `{ galat: ... }` ramah tanpa pernah melempar error fatal ke layar pengguna (`wajibLogin()` dan `revalidatePath()` dijaga agar redirect sesi habis tetap berjalan normal).
 - `server/aksi/cuti.ts`: Ikut melengkapi `catch` pada transaksi `catatKeputusanEksternal` (unggah lampiran surat izin BKD/Gubernur) dengan `ringkasGalatPenyimpanan()` & `pesanGalatPenyimpanan()` agar tidak rentan jatuh ke layar error yang sama.

@@ -5,6 +5,7 @@ import { useActionState, useId, useState } from "react";
 import { toast } from "sonner";
 import { Bidang } from "@/components/form/bidang";
 import { Pilihan } from "@/components/form/pilihan";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ACCEPT_DOKUMEN, batasUkuranDokumenByte, KATEGORI_PRIBADI, LABEL_KATEGORI } from "@/lib/dokumen";
 import type { HasilForm } from "@/lib/validasi/auth";
@@ -14,6 +15,13 @@ interface Props {
   /** Tampilkan pilihan kategori (dokumen pribadi). */
   kategori?: boolean;
   maksMb: number;
+}
+
+/** Biarkan sinyal redirect/notFound bawaan Next.js tetap berjalan (mis. sesi habis ke /login). */
+function adalahPengalihanNext(e: unknown): boolean {
+  if (typeof e !== "object" || e === null || !("digest" in e)) return false;
+  const d = (e as { digest?: unknown }).digest;
+  return typeof d === "string" && (d.startsWith("NEXT_REDIRECT") || d.startsWith("NEXT_HTTP_ERROR_FALLBACK"));
 }
 
 /** Unggah satu berkas PDF/JPG/PNG/DOCX/XLSX; diperiksa di browser dan diulang di server (ekstensi, MIME, isi, ukuran). */
@@ -30,10 +38,17 @@ export function FormUnggah({ aksi, kategori = false, maksMb }: Props) {
       return { galatField: { berkas: pesan } };
     }
     setGalatUkuran(null);
-    const h = await aksi(s, fd);
-    if (h.galat) toast.error(h.galat);
-    else if (h.sukses) toast.success(h.sukses);
-    return h;
+    try {
+      const h = await aksi(s, fd);
+      if (h?.galat) toast.error(h.galat);
+      else if (h?.sukses) toast.success(h.sukses);
+      return h ?? {};
+    } catch (e) {
+      if (adalahPengalihanNext(e)) throw e;
+      const pesan = "Gagal mengunggah dokumen ke server. Pastikan ukuran berkas sesuai batas dan koneksi stabil, lalu coba lagi.";
+      toast.error(pesan);
+      return { galat: pesan };
+    }
   }, {});
   const g = hasil.galatField ?? {};
   const galatBerkas = galatUkuran ?? g.berkas;
@@ -89,6 +104,11 @@ export function FormUnggah({ aksi, kategori = false, maksMb }: Props) {
       <Button type="submit" disabled={proses} className="h-11 md:mt-6">
         <UploadIcon data-icon="inline-start" /> {proses ? "Mengunggah…" : "Unggah"}
       </Button>
+      {hasil.galat && (
+        <Alert variant="destructive" className="md:col-span-full">
+          <AlertDescription>{hasil.galat}</AlertDescription>
+        </Alert>
+      )}
     </form>
   );
 }

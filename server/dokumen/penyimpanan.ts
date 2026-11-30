@@ -42,6 +42,70 @@ export class GalatKonfigurasiBerkas extends Error {
   }
 }
 
+const KODE_GALAT_DISK = new Set(["EROFS", "EACCES", "EPERM", "ENOSPC", "ENOENT"]);
+const KODE_GALAT_KONEKSI_DB = new Set(["P1001", "P1002", "P1008", "P1017", "P2024", "P2028"]);
+
+function bacaPropertiString(obj: unknown, kunciProp: string): string | null {
+  if (typeof obj !== "object" || obj === null || !(kunciProp in obj)) return null;
+  const val = (obj as Record<string, unknown>)[kunciProp];
+  return typeof val === "string" ? val : null;
+}
+
+function ekstrakKodeGalat(e: unknown): { code: string | null; driverCode: string | null } {
+  const code = bacaPropertiString(e, "code");
+  let driverCode: string | null = null;
+  if (typeof e === "object" && e !== null) {
+    const rec = e as Record<string, unknown>;
+    driverCode = bacaPropertiString(rec.cause, "code");
+    if (!driverCode && typeof rec.meta === "object" && rec.meta !== null) {
+      const meta = rec.meta as Record<string, unknown>;
+      const driver = meta.driverAdapterError;
+      driverCode =
+        bacaPropertiString(driver, "code") ??
+        (typeof driver === "object" && driver !== null ? bacaPropertiString((driver as Record<string, unknown>).cause, "code") : null);
+    }
+  }
+  return { code, driverCode };
+}
+
+/** Ringkasan aman untuk log server (tanpa isi berkas maupun kunci enkripsi). */
+export function ringkasGalatPenyimpanan(e: unknown) {
+  const { code, driverCode } = ekstrakKodeGalat(e);
+  return {
+    mode: modePenyimpananDokumen(),
+    name: e instanceof Error ? e.name : typeof e,
+    code,
+    driverCode,
+    message: e instanceof Error ? e.message.slice(0, 300) : String(e).slice(0, 300),
+  };
+}
+
+/** Ubah galat konfigurasi, disk, atau database saat menyimpan berkas menjadi pesan Bahasa Indonesia yang ramah. */
+export function pesanGalatPenyimpanan(e: unknown): string {
+  if (e instanceof GalatKonfigurasiBerkas) return e.message;
+  const { code, driverCode } = ekstrakKodeGalat(e);
+  const pesanAsli = e instanceof Error ? e.message.toLowerCase() : "";
+
+  if (
+    code === "P2021" ||
+    code === "42P01" ||
+    driverCode === "42P01" ||
+    (pesanAsli.includes("dokumen_berkas") && (pesanAsli.includes("does not exist") || pesanAsli.includes("tidak ada")))
+  ) {
+    return "Penyimpanan dokumen di database belum siap (tabel dokumen_berkas belum dimigrasi). Hubungi Admin.";
+  }
+
+  if ((code && KODE_GALAT_DISK.has(code)) || (driverCode && KODE_GALAT_DISK.has(driverCode))) {
+    return "Penyimpanan berkas di server tidak dapat ditulis. Periksa pengaturan PENYIMPANAN_DOKUMEN di server atau hubungi Admin.";
+  }
+
+  if ((code && KODE_GALAT_KONEKSI_DB.has(code)) || (driverCode && KODE_GALAT_KONEKSI_DB.has(driverCode))) {
+    return "Koneksi ke database sedang bermasalah saat menyimpan dokumen. Silakan coba lagi beberapa saat atau hubungi Admin.";
+  }
+
+  return "Gagal menyimpan dokumen ke server. Silakan coba lagi beberapa saat atau hubungi Admin bila terus berulang.";
+}
+
 export function modePenyimpananDokumen(): ModePenyimpanan {
   const mode = (process.env.PENYIMPANAN_DOKUMEN ?? "db").trim().toLowerCase();
   return mode === "disk" ? "disk" : "db";

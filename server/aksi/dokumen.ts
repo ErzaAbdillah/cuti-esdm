@@ -7,7 +7,7 @@ import type { HasilForm } from "@/lib/validasi/auth";
 import { catatAudit } from "../audit";
 import { punyaHakAkses, wajibLogin } from "../auth/pengguna";
 import { db } from "../db";
-import { GalatKonfigurasiBerkas, metadataBerkas, periksaBerkas, siapkanBerkas, simpanIsiBerkas } from "../dokumen/penyimpanan";
+import { metadataBerkas, periksaBerkas, pesanGalatPenyimpanan, ringkasGalatPenyimpanan, siapkanBerkas, simpanIsiBerkas } from "../dokumen/penyimpanan";
 import { bolehDokumenPribadi, bolehKelolaDokumen, hakFolder } from "../layanan/akses-dokumen";
 import { maksUkuranDokumenMb } from "../pengaturan";
 
@@ -39,36 +39,35 @@ export async function unggahDokumenPribadi(pegawaiId: string | null, _: HasilFor
   if (!k.success) return { galatField: { kategori: "Pilih kategori dokumen." } };
   const n = namaTampilan.safeParse(fd.get("nama") ?? "");
   if (!n.success) return { galatField: { nama: n.error.issues[0].message } };
-  const b = await bacaUnggahan(fd);
-  if (!b.ok) return { galatField: { berkas: b.galat } };
-
-  let siap;
+  let d;
   try {
-    siap = siapkanBerkas(b.isi, b.ext, true);
-  } catch (e) {
-    if (e instanceof GalatKonfigurasiBerkas) return { galat: e.message };
-    throw e;
-  }
+    const b = await bacaUnggahan(fd);
+    if (!b.ok) return { galatField: { berkas: b.galat } };
 
-  const d = await db.$transaction(async (tx) => {
-    const dibuat = await tx.dokumen.create({
-      data: {
-        ruang: "PRIBADI",
-        pemilikPegawaiId: pemilik,
-        kategoriPribadi: k.data as (typeof KATEGORI_PRIBADI)[number],
-        namaTampilan: n.data || tanpaEkstensi(b.nama),
-        namaFileAsli: b.nama,
-        diunggahOlehId: u.userId,
-        ...metadataBerkas(siap),
-      },
+    const siap = siapkanBerkas(b.isi, b.ext, true);
+    d = await db.$transaction(async (tx) => {
+      const dibuat = await tx.dokumen.create({
+        data: {
+          ruang: "PRIBADI",
+          pemilikPegawaiId: pemilik,
+          kategoriPribadi: k.data as (typeof KATEGORI_PRIBADI)[number],
+          namaTampilan: n.data || tanpaEkstensi(b.nama),
+          namaFileAsli: b.nama,
+          diunggahOlehId: u.userId,
+          ...metadataBerkas(siap),
+        },
+      });
+      await simpanIsiBerkas(dibuat.id, siap, tx);
+      await catatAudit(
+        { userId: u.userId, aksi: "UNGGAH_DOKUMEN", entitas: "dokumen", entitasId: dibuat.id, sesudah: { ruang: dibuat.ruang, pemilikPegawaiId: pemilik, kategori: dibuat.kategoriPribadi, nama: dibuat.namaTampilan, ukuran: dibuat.ukuran } },
+        tx,
+      );
+      return dibuat;
     });
-    await simpanIsiBerkas(dibuat.id, siap, tx);
-    await catatAudit(
-      { userId: u.userId, aksi: "UNGGAH_DOKUMEN", entitas: "dokumen", entitasId: dibuat.id, sesudah: { ruang: dibuat.ruang, pemilikPegawaiId: pemilik, kategori: dibuat.kategoriPribadi, nama: dibuat.namaTampilan, ukuran: dibuat.ukuran } },
-      tx,
-    );
-    return dibuat;
-  });
+  } catch (e) {
+    console.error("[dokumen:unggah-pribadi] gagal menyimpan dokumen:", ringkasGalatPenyimpanan(e));
+    return { galat: pesanGalatPenyimpanan(e) };
+  }
   revalidatePath("/dokumen");
   return { sukses: `"${d.namaTampilan}" diunggah.`, stempel: Date.now() };
 }
@@ -79,18 +78,25 @@ export async function unggahDokumenOrganisasi(folderId: string, _: HasilForm, fd
   if (!uuid.safeParse(folderId).success || !(await hakFolder(u, folderId)).kelola) return { galat: "Anda tidak berhak mengunggah ke folder ini." };
   const n = namaTampilan.safeParse(fd.get("nama") ?? "");
   if (!n.success) return { galatField: { nama: n.error.issues[0].message } };
-  const b = await bacaUnggahan(fd);
-  if (!b.ok) return { galatField: { berkas: b.galat } };
 
-  const siap = siapkanBerkas(b.isi, b.ext, false);
-  const d = await db.$transaction(async (tx) => {
-    const dibuat = await tx.dokumen.create({
-      data: { ruang: "ORGANISASI", folderId, namaTampilan: n.data || tanpaEkstensi(b.nama), namaFileAsli: b.nama, diunggahOlehId: u.userId, ...metadataBerkas(siap) },
+  let d;
+  try {
+    const b = await bacaUnggahan(fd);
+    if (!b.ok) return { galatField: { berkas: b.galat } };
+
+    const siap = siapkanBerkas(b.isi, b.ext, false);
+    d = await db.$transaction(async (tx) => {
+      const dibuat = await tx.dokumen.create({
+        data: { ruang: "ORGANISASI", folderId, namaTampilan: n.data || tanpaEkstensi(b.nama), namaFileAsli: b.nama, diunggahOlehId: u.userId, ...metadataBerkas(siap) },
+      });
+      await simpanIsiBerkas(dibuat.id, siap, tx);
+      await catatAudit({ userId: u.userId, aksi: "UNGGAH_DOKUMEN", entitas: "dokumen", entitasId: dibuat.id, sesudah: { ruang: dibuat.ruang, folderId, nama: dibuat.namaTampilan, ukuran: dibuat.ukuran } }, tx);
+      return dibuat;
     });
-    await simpanIsiBerkas(dibuat.id, siap, tx);
-    await catatAudit({ userId: u.userId, aksi: "UNGGAH_DOKUMEN", entitas: "dokumen", entitasId: dibuat.id, sesudah: { ruang: dibuat.ruang, folderId, nama: dibuat.namaTampilan, ukuran: dibuat.ukuran } }, tx);
-    return dibuat;
-  });
+  } catch (e) {
+    console.error("[dokumen:unggah-organisasi] gagal menyimpan dokumen:", ringkasGalatPenyimpanan(e));
+    return { galat: pesanGalatPenyimpanan(e) };
+  }
   revalidatePath("/dokumen/organisasi");
   return { sukses: `"${d.namaTampilan}" diunggah.`, stempel: Date.now() };
 }

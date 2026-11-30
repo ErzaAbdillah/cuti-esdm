@@ -13,7 +13,7 @@ import type { HasilForm } from "@/lib/validasi/auth";
 import { catatAudit } from "../audit";
 import { punyaHakAkses, wajibLogin } from "../auth/pengguna";
 import { db } from "../db";
-import { GalatKonfigurasiBerkas, metadataBerkas, periksaBerkas, siapkanBerkas, simpanIsiBerkas } from "../dokumen/penyimpanan";
+import { GalatKonfigurasiBerkas, metadataBerkas, periksaBerkas, pesanGalatPenyimpanan, ringkasGalatPenyimpanan, siapkanBerkas, simpanIsiBerkas } from "../dokumen/penyimpanan";
 import { kirimNotifikasi, userDariPegawai, userDenganHakAkses } from "../notifikasi";
 import { batalkanPersetujuan, levelSuratPegawai, snapshotIdentitas, tahapPengajuan, terapkanPersetujuan, validasiPengajuan } from "../layanan/cuti";
 import { bolehPutuskan, modeTahap, penerimaTahap } from "../layanan/wewenang-cuti";
@@ -341,7 +341,8 @@ export async function catatKeputusanEksternal(id: string, _: HasilForm, fd: Form
     if (e instanceof Error && e.message === "BERUBAH") return { galat: "Status pengajuan baru saja berubah. Muat ulang halaman." };
     if (e instanceof Error && e.message === "SALDO_TIDAK_ADA") return { galat: "Saldo cuti tahunan pegawai belum diatur." };
     if (e instanceof Error && e.message === "SALDO_KURANG") return { galat: "Saldo cuti tahunan pegawai tidak mencukupi untuk menyetujui pengajuan ini." };
-    throw e;
+    console.error("[cuti:keputusan-eksternal] gagal menyimpan surat izin:", ringkasGalatPenyimpanan(e));
+    return { galat: pesanGalatPenyimpanan(e) };
   }
   selesaiAksi(id);
   return { sukses: "Keputusan dicatat; surat izin tersimpan dan status Surat Terbit." };

@@ -53,7 +53,7 @@ function MerekLaci() {
     <Link href="/beranda" className="flex items-center gap-3 rounded-xl px-2 py-1 focus-visible:outline-2 focus-visible:outline-ring">
       <Image src="/lambang-kalsel.png" alt="" width={36} height={50} className="h-11 w-auto" />
       <span className="leading-tight">
-        <span className="block text-sm font-bold text-judul">Cuti ESDM</span>
+        <span className="block text-sm font-bold text-judul">SIPETI</span>
         <span className="block text-xs font-medium text-slate-600">Dinas ESDM Kalsel</span>
       </span>
     </Link>
@@ -69,7 +69,7 @@ export function MerekAtas() {
     >
       <Image src="/lambang-kalsel.png" alt="" width={26} height={36} className="h-8 w-auto" />
       <span className="leading-tight">
-        <span className="block text-sm font-bold text-judul whitespace-nowrap">Cuti ESDM</span>
+        <span className="block text-sm font-bold text-judul whitespace-nowrap">SIPETI</span>
         <span className="hidden text-[0.68rem] font-medium text-muted-foreground whitespace-nowrap xl:block">
           Dinas ESDM Kalsel
         </span>

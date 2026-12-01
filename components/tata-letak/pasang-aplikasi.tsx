@@ -174,7 +174,7 @@ export function DialogPanduanPasang({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-judul">
             <SmartphoneIcon className="size-4 text-primary" aria-hidden />
-            Download Aplikasi Cuti ESDM
+            Download Aplikasi SIPETI
           </DialogTitle>
           <DialogDescription>
             Ikuti 3 langkah singkat untuk memasang aplikasi di <b>{judulPerangkat}</b>:
@@ -191,7 +191,7 @@ export function DialogPanduanPasang({
               Geser ke bawah lalu pilih <b>Tambah ke Layar Utama</b> (<i>Add to Home Screen</i>).
             </li>
             <li>
-              Ketuk <b>Tambah</b> di pojok kanan atas — ikon <b>Cuti ESDM</b> langsung muncul di layar utama HP Anda.
+              Ketuk <b>Tambah</b> di pojok kanan atas — ikon <b>SIPETI</b> langsung muncul di layar utama HP Anda.
             </li>
           </ol>
         ) : perangkat === "safari-mac" ? (
@@ -203,7 +203,7 @@ export function DialogPanduanPasang({
               Pilih <b>Tambahkan ke Dock...</b> (<i>Add to Dock</i>).
             </li>
             <li>
-              Klik <b>Tambahkan</b> — aplikasi <b>Cuti ESDM</b> siap dibuka langsung dari Dock.
+              Klik <b>Tambahkan</b> — aplikasi <b>SIPETI</b> siap dibuka langsung dari Dock.
             </li>
           </ol>
         ) : (
@@ -216,7 +216,7 @@ export function DialogPanduanPasang({
               Pilih <b>Pasang aplikasi</b> (<i>Install app</i>) atau <b>Tambahkan ke layar utama</b>.
             </li>
             <li>
-              Klik <b>Pasang</b> — ikon <b>Cuti ESDM</b> otomatis muncul di layar utama HP atau Desktop Anda.
+              Klik <b>Pasang</b> — ikon <b>SIPETI</b> otomatis muncul di layar utama HP atau Desktop Anda.
             </li>
           </ol>
         )}

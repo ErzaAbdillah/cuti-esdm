@@ -39,7 +39,7 @@ export class GalatGabung extends Error {}
 export async function gabungkanPdf(daftar: BerkasGabung[]): Promise<Uint8Array> {
   const hasil = await PDFDocument.create();
   hasil.setTitle("Dokumen gabungan");
-  hasil.setProducer("Layanan Cuti ESDM Kalsel");
+  hasil.setProducer("SIPETI — Sistem Informasi Pengajuan Cuti Pegawai");
 
   for (const d of daftar) {
     let isi: Buffer;

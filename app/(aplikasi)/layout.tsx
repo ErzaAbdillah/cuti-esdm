@@ -33,8 +33,7 @@ export default async function LayoutAplikasi({ children }: LayoutProps<"/">) {
             <div className="flex min-w-0 items-center gap-1 lg:shrink-0">
               <MenuSeluler menu={menu} />
               <Link href="/beranda" className="min-w-0 truncate text-sm font-bold text-judul focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
-                <span className="sm:hidden">Cuti ESDM</span>
-                <span className="hidden sm:inline">Layanan Cuti ESDM</span>
+                SIPETI
               </Link>
               <MerekAtas />
             </div>

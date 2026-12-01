@@ -14,8 +14,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  applicationName: "Layanan Cuti ESDM Kalsel",
-  title: { default: "Layanan Cuti ESDM Kalsel", template: "%s · Layanan Cuti ESDM Kalsel" },
+  applicationName: "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai",
+  title: { default: "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai", template: "%s · SIPETI" },
   description: "Aplikasi internal cuti dan dokumen pegawai Dinas ESDM Provinsi Kalimantan Selatan.",
   manifest: "/manifest.webmanifest",
   icons: {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Cuti ESDM",
+    title: "SIPETI",
     statusBarStyle: "default",
   },
   formatDetection: {

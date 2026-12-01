@@ -14,9 +14,12 @@ export default function LayoutPublik({ children }: LayoutProps<"/">) {
             priority
             className="h-28 w-auto drop-shadow-md md:h-40"
           />
-          <h1 className="mt-5 text-2xl font-bold tracking-tight text-judul md:text-4xl">Layanan Cuti ESDM Kalsel</h1>
+          <h1 className="mt-5 text-3xl font-bold tracking-tight text-judul md:text-5xl">SIPETI</h1>
+          <p className="mt-1.5 text-base font-semibold text-judul/90 md:text-lg">
+            Sistem Informasi Pengajuan Cuti Pegawai
+          </p>
           <p className="mt-2 max-w-sm text-sm text-slate-700 md:text-base">
-            Layanan cuti dan dokumen pegawai Dinas Energi dan Sumber Daya Mineral Provinsi Kalimantan Selatan.
+            Dinas Energi dan Sumber Daya Mineral Provinsi Kalimantan Selatan.
           </p>
         </section>
         <div className="grid gap-3">

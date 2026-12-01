@@ -24,8 +24,8 @@ describe("dukungan PWA (manifest, ikon resmi, & akses publik proxy)", () => {
   it("mengembalikan metadata manifest PWA yang lengkap dengan tema bawaan Langit Malam dan 3 entri ikon terpisah", () => {
     const m = manifest();
     expect(m.id).toBe("/");
-    expect(m.name).toBe("Layanan Cuti ESDM Kalsel");
-    expect(m.short_name).toBe("Cuti ESDM");
+    expect(m.name).toBe("SIPETI — Sistem Informasi Pengajuan Cuti Pegawai");
+    expect(m.short_name).toBe("SIPETI");
     expect(m.lang).toBe("id");
     expect(m.dir).toBe("ltr");
     expect(m.start_url).toBe("/");

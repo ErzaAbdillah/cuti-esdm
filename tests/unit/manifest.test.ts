@@ -21,7 +21,7 @@ function bacaDimensiPng(relPath: string) {
 }
 
 describe("dukungan PWA (manifest, ikon resmi, & akses publik proxy)", () => {
-  it("mengembalikan metadata manifest PWA yang lengkap dengan tema bawaan Langit Pagi dan 3 entri ikon terpisah", () => {
+  it("mengembalikan metadata manifest PWA yang lengkap dengan tema bawaan Langit Malam dan 3 entri ikon terpisah", () => {
     const m = manifest();
     expect(m.id).toBe("/");
     expect(m.name).toBe("Layanan Cuti ESDM Kalsel");
@@ -32,8 +32,8 @@ describe("dukungan PWA (manifest, ikon resmi, & akses publik proxy)", () => {
     expect(m.scope).toBe("/");
     expect(m.display).toBe("standalone");
     expect(m.display_override).toEqual(["standalone", "minimal-ui"]);
-    expect(m.background_color).toBe("#F0F9FF");
-    expect(m.theme_color).toBe("#0369A1");
+    expect(m.background_color).toBe("#0B1526");
+    expect(m.theme_color).toBe("#0B1526");
     expect(m.orientation).toBeUndefined();
 
     expect(m.icons).toEqual([

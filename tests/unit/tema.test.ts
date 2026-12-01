@@ -25,25 +25,10 @@ describe("tema tampilan", () => {
     }
   });
 
-  it("menjadikan Langit Pagi sebagai tema bawaan dengan palet warna yang sesuai", () => {
-    expect(TEMA_BAWAAN).toBe("langit-pagi");
-    const langitPagi = DAFTAR_TEMA.find((t) => t.id === "langit-pagi");
-    expect(langitPagi).toEqual({
-      id: "langit-pagi",
-      gaya: "langit",
-      mode: "siang",
-      namaGaya: "Langit",
-      nama: "Langit Pagi",
-      warna: {
-        background: "#F0F9FF",
-        foreground: "#0F172A",
-        accent: "#0EA5E9",
-      },
-    });
-  });
-
-  it("menyediakan Langit Malam, Notion Light, dan Notion Dark dengan metadata dan palet warna yang sesuai", () => {
-    expect(DAFTAR_TEMA.find((t) => t.id === "langit-malam")).toEqual({
+  it("menjadikan Langit Malam sebagai tema bawaan dengan palet warna yang sesuai", () => {
+    expect(TEMA_BAWAAN).toBe("langit-malam");
+    const langitMalam = DAFTAR_TEMA.find((t) => t.id === "langit-malam");
+    expect(langitMalam).toEqual({
       id: "langit-malam",
       gaya: "langit",
       mode: "malam",
@@ -53,6 +38,21 @@ describe("tema tampilan", () => {
         background: "#0B1526",
         foreground: "#E8F1FA",
         accent: "#38BDF8",
+      },
+    });
+  });
+
+  it("menyediakan Langit Pagi, Notion Light, dan Notion Dark dengan metadata dan palet warna yang sesuai", () => {
+    expect(DAFTAR_TEMA.find((t) => t.id === "langit-pagi")).toEqual({
+      id: "langit-pagi",
+      gaya: "langit",
+      mode: "siang",
+      namaGaya: "Langit",
+      nama: "Langit Pagi",
+      warna: {
+        background: "#F0F9FF",
+        foreground: "#0F172A",
+        accent: "#0EA5E9",
       },
     });
 
@@ -83,19 +83,19 @@ describe("tema tampilan", () => {
     });
   });
 
-  it("mengalihkan otomatis tema lama maupun nilai tidak dikenal ke Langit Pagi", () => {
+  it("mengalihkan otomatis tema lama maupun nilai tidak dikenal ke Langit Malam", () => {
     expect(normalisasiTema("langit-pagi")).toBe("langit-pagi");
     expect(normalisasiTema("langit-malam")).toBe("langit-malam");
     expect(normalisasiTema("notion-light")).toBe("notion-light");
     expect(normalisasiTema("notion-dark")).toBe("notion-dark");
 
-    expect(normalisasiTema("cursor-dark")).toBe("langit-pagi");
-    expect(normalisasiTema("mossy-stone")).toBe("langit-pagi");
-    expect(normalisasiTema("notion-monokrom")).toBe("langit-pagi");
-    expect(normalisasiTema("tidak-ada")).toBe("langit-pagi");
-    expect(normalisasiTema("")).toBe("langit-pagi");
-    expect(normalisasiTema(undefined)).toBe("langit-pagi");
-    expect(normalisasiTema(null)).toBe("langit-pagi");
+    expect(normalisasiTema("cursor-dark")).toBe("langit-malam");
+    expect(normalisasiTema("mossy-stone")).toBe("langit-malam");
+    expect(normalisasiTema("notion-monokrom")).toBe("langit-malam");
+    expect(normalisasiTema("tidak-ada")).toBe("langit-malam");
+    expect(normalisasiTema("")).toBe("langit-malam");
+    expect(normalisasiTema(undefined)).toBe("langit-malam");
+    expect(normalisasiTema(null)).toBe("langit-malam");
   });
 
   it("mengenali tema terang (siang) dan tema gelap (malam) secara konsisten", () => {

@@ -54,60 +54,60 @@
 }
 
 /*
- * Variabel dasar bawaan (Langit Pagi — biru cerah bersih khas ESDM Kalsel).
- * Skala warna Tailwind (--color-sky-*, --color-slate-*, dsb.) tidak ditimpa
- * di :root agar tema Langit Pagi tetap memakai warna Tailwind bawaan yang jernih.
+ * Variabel dasar bawaan (Langit Malam — biru malam tenang khas ESDM Kalsel).
+ * Skala warna Tailwind (--color-sky-*, --color-slate-*, dsb.) sengaja TIDAK ditimpa
+ * di :root agar tema terang Langit Pagi & Notion Light tetap jernih memakai skala aslinya.
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --brand: #0ea5e9;
-  --judul: #0c4a6e;
-  --emas: #e8b923;
-  --emas-foreground: #422006;
-  --merah: #c81e1e;
+  --brand: #38bdf8;
+  --judul: #f0f9ff;
+  --emas: #f5c542;
+  --emas-foreground: #1c1503;
+  --merah: #f87171;
 
-  --background: #f0f9ff;
-  --foreground: #0f172a;
-  --card: rgb(255 255 255 / 0.78);
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0369a1;
-  --primary-foreground: #ffffff;
-  --secondary: #e0f2fe;
-  --secondary-foreground: #0c4a6e;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #e0f2fe;
-  --accent-foreground: #0c4a6e;
-  --destructive: #c81e1e;
-  --border: #cfe8f7;
-  --input: #7a8ca0;
-  --ring: #0284c7;
-  --chart-1: #0ea5e9;
-  --chart-2: #0369a1;
-  --chart-3: #e8b923;
-  --chart-4: #c81e1e;
-  --chart-5: #64748b;
+  --background: #0b1526;
+  --foreground: #e8f1fa;
+  --card: rgb(16 30 52 / 0.84);
+  --card-foreground: #e8f1fa;
+  --popover: #101e34;
+  --popover-foreground: #e8f1fa;
+  --primary: #38bdf8;
+  --primary-foreground: #082032;
+  --secondary: #172b49;
+  --secondary-foreground: #e8f1fa;
+  --muted: #142540;
+  --muted-foreground: #93b0ce;
+  --accent: #1c3458;
+  --accent-foreground: #f0f9ff;
+  --destructive: #f87171;
+  --border: #1f3556;
+  --input: #2e4a73;
+  --ring: #38bdf8;
+  --chart-1: #38bdf8;
+  --chart-2: #34d399;
+  --chart-3: #f5c542;
+  --chart-4: #f87171;
+  --chart-5: #93b0ce;
   --radius: 0.875rem;
-  --sidebar: rgb(255 255 255 / 0.72);
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0369a1;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e0f2fe;
-  --sidebar-accent-foreground: #0c4a6e;
-  --sidebar-border: #cfe8f7;
-  --sidebar-ring: #0284c7;
+  --sidebar: rgb(13 25 44 / 0.9);
+  --sidebar-foreground: #e8f1fa;
+  --sidebar-primary: #38bdf8;
+  --sidebar-primary-foreground: #082032;
+  --sidebar-accent: #1c3458;
+  --sidebar-accent-foreground: #f0f9ff;
+  --sidebar-border: #1f3556;
+  --sidebar-ring: #38bdf8;
 
-  /* Token kabut "abu terbawa angin" — embun biru muda & kilau putih halus untuk Langit Pagi */
-  --abu-kabut: rgb(14 165 233 / 0.16);
-  --abu-kabut-terang: rgb(255 255 255 / 0.2);
-  --abu-kabut-emas: rgb(255 252 235 / 0.34);
-  --abu-aksen-emas: rgb(217 160 16 / 0.36);
-  --abu-kabut-merah: rgb(200 30 30 / 0.16);
-  --abu-aksen: rgb(2 132 199 / 0.24);
-  --abu-pendar: rgb(14 165 233 / 0.16);
+  /* Token kabut "abu terbawa angin" — embun biru langit lembut untuk Langit Malam */
+  --abu-kabut: rgb(125 211 252 / 0.16);
+  --abu-kabut-terang: rgb(255 255 255 / 0.24);
+  --abu-kabut-emas: rgb(255 250 220 / 0.3);
+  --abu-aksen-emas: rgb(245 197 66 / 0.42);
+  --abu-kabut-merah: rgb(248 113 113 / 0.2);
+  --abu-aksen: rgb(56 189 248 / 0.34);
+  --abu-pendar: rgb(125 211 252 / 0.18);
 }
 
 /*
@@ -355,7 +355,7 @@ html[data-tema="notion-dark"] {
 }
 
 /*
- * 3) Tema "Langit Pagi" (Bawaan) — Biru cerah bersih khas ESDM Kalsel (mode Siang gaya Langit).
+ * 3) Tema "Langit Pagi" — Biru cerah bersih khas ESDM Kalsel (mode Siang gaya Langit).
  * #0EA5E9 (brand) dipakai untuk aksen; tombol utama memakai #0369A1 (5,9:1, lulus WCAG AA).
  */
 html[data-tema="langit-pagi"] {
@@ -410,7 +410,7 @@ html[data-tema="langit-pagi"] {
 }
 
 /*
- * 4) Tema "Langit Malam" — Biru malam tenang (mode Malam gaya Langit).
+ * 4) Tema "Langit Malam" (Bawaan) — Biru malam tenang (mode Malam gaya Langit).
  * Background: #0B1526, Card: rgb(16 30 52 / 0.84), Foreground: #E8F1FA, Accent: #38BDF8.
  */
 html[data-tema="langit-malam"] {
@@ -546,17 +546,20 @@ html[data-tema="langit-malam"] {
   }
 }
 
-/* Latar halaman fixed agar gulir mulus di HP; bawaan Langit Pagi agar tidak berkedip saat baru dibuka. */
+/* Latar halaman fixed agar gulir mulus di HP; bawaan Langit Malam agar tidak ada kilatan terang saat baru dibuka. */
 .latar-langit {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #f0f9ff;
-  background-image: url("/motif-awan.svg"), linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%);
-  background-repeat: repeat-x, no-repeat;
-  background-size: 1200px auto, cover;
-  background-position: top center, center;
+  background-color: #0b1526;
+  background-image:
+    radial-gradient(circle at 18% 14%, rgb(56 189 248 / 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 82% 84%, rgb(14 165 233 / 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #0b1526 0%, #0f1e36 52%, #132847 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
 html[data-tema="notion-light"] .latar-langit {
@@ -588,13 +591,13 @@ html[data-tema="langit-malam"] .latar-langit {
   background-position: center;
 }
 
-/* Permukaan kartu & bilah atas — bawaan kaca lembut Langit Pagi, datar rapi untuk gaya Notion */
+/* Permukaan kartu & bilah atas — bawaan kaca gelap Langit Malam, datar rapi untuk gaya Notion */
 .kaca {
   background-color: var(--card);
   backdrop-filter: blur(16px) saturate(145%);
   -webkit-backdrop-filter: blur(16px) saturate(145%);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  box-shadow: 0 8px 30px -12px rgb(12 74 110 / 0.18), 0 1px 2px rgb(12 74 110 / 0.06);
+  border: 1px solid rgb(125 211 252 / 0.18);
+  box-shadow: 0 12px 36px -14px rgb(2 6 23 / 0.75), inset 0 1px 0 rgb(125 211 252 / 0.08);
 }
 
 html[data-tema="notion-light"] .kaca {

@@ -70,7 +70,7 @@ export const DAFTAR_TEMA: readonly InfoTema[] = [
   },
 ] as const;
 
-export const TEMA_BAWAAN: IdTema = "langit-pagi";
+export const TEMA_BAWAAN: IdTema = "langit-malam";
 
 export function normalisasiTema(nilai: string | undefined | null): IdTema {
   if (

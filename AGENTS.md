@@ -31,3 +31,4 @@ Panduan masing-masing sesi tersedia di folder [ai-agents/](ai-agents/README.md) 
 - **UI/UX Stylist** (`ai-agents/UI-UX-Stylist.md` / `/ui-ux`): Merapikan tampilan dan kenyamanan pakai (`DEV_SYNC.md` Bagian 3).
 - **Debugger / QA** (`ai-agents/Debugger-QA.md` / `/debugger`): Menguji aplikasi, mencari bug/risiko keamanan (`DEV_SYNC.md` Bagian 4 & 5).
 - **Academic Document Specialist** (`ai-agents/Academic-Document-Specialist.md` / `/academic-document-specialist`): Menyusun, merevisi, dan merapikan dokumen akademik (saat ini dokumen Laporan PKL) di Google Docs (`eerza211@gmail.com`) agar sesuai format kampus dan fakta aplikasi (`DEV_SYNC.md` — dilarang mengubah kode aplikasi).
+- **Designer** (`ai-agents/Designer.md` / `/designer`): Merancang, membuat, dan memoles presentasi Canva, infografis, serta materi desain visual lainnya dengan gaya Clean Minimalist dan bahasa profesional (`DEV_SYNC.md` sebagai sumber fakta — dilarang mengubah kode aplikasi).

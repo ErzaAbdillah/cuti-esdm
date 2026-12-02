@@ -39,9 +39,9 @@
   - Background Worker: `app/api/tugas/harian/route.ts` (Cron pembaruan status cuti selesai & kirim antrean email)
 
 ## Status Saat Ini
-- **Fase Aktif:** Pembaruan Nama Aplikasi ke **SIPETI (Sistem Informasi Pengajuan Cuti Pegawai)** Sudah Di-commit & Di-push ke GitHub `main` (Deploy Otomatis Vercel, Tanpa Migrasi DB/Env Baru) — Siap Cek Singkat Pasca-Rilis Produksi (Debugger / QA)
+- **Fase Aktif:** Rilis Produksi Rebranding **SIPETI — Sistem Informasi Pengajuan Cuti Pegawai** (`3009410`) Aktif Tayang & Terverifikasi Pasca-Rilis (100% Hanya Baca, 0 Error Konsol) — Selesai & Stabil
 - **Fitur/Modul Aktif:** Rebranding Nama Aplikasi ke **SIPETI** (`2026-12-01`)
-- **Penanggung Jawab Terakhir:** Coder (Conversation 1)
+- **Penanggung Jawab Terakhir:** Debugger / QA (Conversation 2)
 
 ## 1. Cetak Biru & Skema Data (Diisi oleh Conversation 3 - Architect)
 *Rancangan alur sistem, struktur tabel/database, dan daftar file yang harus dibuat/dieksekusi oleh Coder:*
@@ -1013,6 +1013,12 @@ Sistem hak akses modular berbasis centang (checkbox) yang dapat dikelola oleh Ad
 - [ ] **[CATATAN] [DEV_SYNC.md bagian 1.C]**: Blueprint awal menyebut route `/cuti/rekap`, namun rekap terintegrasi pada `/cuti/saldo` dan `/cetak/rekap-cuti`.
 
 ## 5. Riwayat Selesai (Resolved)
+- [x] **[VERIFIKASI QA PASCA-RILIS PRODUKSI - Rebranding "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai" (`3009410`)] [2026-12-01]**:
+  - **Sinkronisasi GitHub & Deploy Vercel:** `git ls-remote origin refs/heads/main` terkonfirmasi tepat pada commit **`3009410`** (`main...origin/main` sinkron) dan aktif tayang di `https://cuti-esdm.vercel.app`.
+  - **Uji Browser Langsung Produksi (`https://cuti-esdm.vercel.app`, Laptop `1280×800` & HP `390×844` — 100% Hanya Baca, 0 Galat Konsol, 0 Gagal HTTP `>= 400`, 0 Perubahan Data):**
+    - **`GET /manifest.webmanifest`:** Membalas **HTTP `200`** dengan `name: "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai"`, `short_name: "SIPETI"`, `background_color: "#0B1526"`, dan `theme_color: "#0B1526"`.
+    - **`/login` & `/daftar`:** Tab browser tampil **`Masuk · SIPETI`** & **`Aktivasi Akun · SIPETI`**, `apple-mobile-web-app-title: "SIPETI"`, judul **`SIPETI`** + sub-judul **`Sistem Informasi Pengajuan Cuti Pegawai`** + nama resmi *Dinas Energi dan Sumber Daya Mineral Provinsi Kalimantan Selatan.* tampil rapi di laptop & HP `390×844` tanpa geseran samping (`375,2 px <= 390 px`).
+    - **Dialog Panduan PWA:** Mengklik **Download Aplikasi** membuka dialog berjudul **`Download Aplikasi SIPETI`** (langkah ke-3 menyebut **SIPETI**, istilah menu browser utuh, pas di HP `358,4 px <= 390 px`), menutup bersih lewat **Mengerti**. *(Sesi belum login sehingga bilah dalam akun & halaman cetak tidak dibuka ulang di produksi, namun seluruhnya sudah lulus 100% pada uji lokal commit `3009410`.)*
 - [x] **[VERIFIKASI QA - Rebranding Nama Aplikasi ke "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai" (Lokal)] [2026-12-01]**:
   - **Audit Kode & Pengujian Otomatis Lokal (Node.js v22 Laragon):** Audit seluruh 9 file perubahan (`app/(aplikasi)/layout.tsx`, `app/(publik)/layout.tsx`, `app/layout.tsx`, `app/manifest.ts`, `components/tata-letak/navigasi.tsx`, `components/tata-letak/pasang-aplikasi.tsx`, `server/dokumen/gabung.ts`, `server/notifikasi.ts`, `tests/unit/manifest.test.ts`). Pencarian `git grep` mengonfirmasi **0 sisa teks lama** (`"Layanan Cuti"` / `"Cuti ESDM"`) di seluruh folder kode & uji. `npm run typecheck` OK, `npm run lint` OK (0 warning), dan `npm test` **157/157 lulus** (20 file uji).
   - **Uji Browser Lokal (`http://localhost:3000`, `1280×800`, `1024×768`, & HP `390×844` — 0 Galat Konsol, 0 Gagal HTTP `>= 400`, 0 Perubahan Data):**

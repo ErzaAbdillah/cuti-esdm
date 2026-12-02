@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai",
+    name: "SIPETI Sistem Informasi Pengajuan Cuti Pegawai",
     short_name: "SIPETI",
     description:
       "Aplikasi internal pengelolaan cuti dan dokumen kepegawaian Dinas ESDM Provinsi Kalimantan Selatan.",

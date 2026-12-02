@@ -14,8 +14,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  applicationName: "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai",
-  title: { default: "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai", template: "%s · SIPETI" },
+  applicationName: "SIPETI Sistem Informasi Pengajuan Cuti Pegawai",
+  title: { default: "SIPETI Sistem Informasi Pengajuan Cuti Pegawai", template: "%s · SIPETI" },
   description: "Aplikasi internal cuti dan dokumen pegawai Dinas ESDM Provinsi Kalimantan Selatan.",
   manifest: "/manifest.webmanifest",
   icons: {

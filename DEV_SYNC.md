@@ -39,8 +39,8 @@
   - Background Worker: `app/api/tugas/harian/route.ts` (Cron pembaruan status cuti selesai & kirim antrean email)
 
 ## Status Saat Ini
-- **Fase Aktif:** Migrasi Domain Produksi ke **`https://sipeti-desdm.vercel.app`** Terverifikasi & Contoh URL Dokumentasi (`README.md`, `DEV_SYNC.md`) Sudah Disinkronkan ke GitHub `main` — Selesai & Stabil
-- **Fitur/Modul Aktif:** Pembaruan Domain Produksi **`https://sipeti-desdm.vercel.app`** (sebelumnya `cuti-esdm.vercel.app`) (`2026-12-03`)
+- **Fase Aktif:** Penyelarasan Tes Manifest (`tests/unit/manifest.test.ts`, `157/157` Lulus) & Penambahan `CRON_SECRET` di Vercel + Redeploy Selesai — Siap Dipakai & Stabil
+- **Fitur/Modul Aktif:** Penyelarasan Tes Manifest SIPETI & Aktivasi `CRON_SECRET` Cron Harian Vercel (`2026-12-03`)
 - **Penanggung Jawab Terakhir:** Coder (Conversation 1)
 
 ## 1. Cetak Biru & Skema Data (Diisi oleh Conversation 3 - Architect)
@@ -663,6 +663,11 @@ Sistem hak akses modular berbasis centang (checkbox) yang dapat dikelola oleh Ad
 
 ## 2. Catatan Perubahan Logika (Diisi oleh Conversation 1 - Coder)
 *Daftar file yang baru dibuat/diubah dan ringkasan logika backend/sistemnya:*
+
+### File Diubah & Konfigurasi Vercel (Penyelarasan Tes Manifest SIPETI & Aktivasi `CRON_SECRET` — `2026-12-03`)
+- `tests/unit/manifest.test.ts`: Memperbarui ekspektasi `m.name` baris 27 menjadi `"SIPETI Sistem Informasi Pengajuan Cuti Pegawai"` (tanpa tanda em-dash `—`) agar 100% sinkron dengan `app/manifest.ts` sejak commit `7b49161`.
+- **Konfigurasi Vercel (`cuti-esdm`):** Menambahkan Environment Variable rahasia (`type: sensitive`, 64 karakter acak) **`CRON_SECRET`** untuk target `production` & `preview`, lalu memicu redeploy produksi via push `main` agar jadwal otomatis Vercel Cron (`/api/tugas/harian`, `"0 17 * * *"` = pukul **01:00 WITA**) aktif berjalan setiap hari.
+- **Verifikasi Lokal Coder (`2026-12-03`, Node.js v22.23.5 Laragon):** `npm run typecheck` OK, `npm run lint` OK (0 error, 0 warning), dan `npm test` **157/157 lulus** (20 file uji).
 
 ### File Diubah (Perubahan Nama Aplikasi ke "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai" — `2026-12-01`)
 - `components/tata-letak/navigasi.tsx` & `app/(aplikasi)/layout.tsx`: Mengubah merek bilah atas & laci HP dari `Cuti ESDM` / `Layanan Cuti ESDM` menjadi **`SIPETI`** (sub-teks `Dinas ESDM Kalsel` di bilah desktop & laci HP tetap dipertahankan; bilah menu atas tetap ringkas 1 baris).

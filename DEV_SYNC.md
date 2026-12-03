@@ -39,9 +39,9 @@
   - Background Worker: `app/api/tugas/harian/route.ts` (Cron pembaruan status cuti selesai & kirim antrean email)
 
 ## Status Saat Ini
-- **Fase Aktif:** Rilis Produksi Rebranding **SIPETI — Sistem Informasi Pengajuan Cuti Pegawai** (`3009410`) Aktif Tayang & Terverifikasi Pasca-Rilis (100% Hanya Baca, 0 Error Konsol) — Selesai & Stabil
-- **Fitur/Modul Aktif:** Rebranding Nama Aplikasi ke **SIPETI** (`2026-12-01`)
-- **Penanggung Jawab Terakhir:** Debugger / QA (Conversation 2)
+- **Fase Aktif:** Migrasi Domain Produksi ke **`https://sipeti-desdm.vercel.app`** Terverifikasi & Contoh URL Dokumentasi (`README.md`, `DEV_SYNC.md`) Sudah Disinkronkan ke GitHub `main` — Selesai & Stabil
+- **Fitur/Modul Aktif:** Pembaruan Domain Produksi **`https://sipeti-desdm.vercel.app`** (sebelumnya `cuti-esdm.vercel.app`) (`2026-12-03`)
+- **Penanggung Jawab Terakhir:** Coder (Conversation 1)
 
 ## 1. Cetak Biru & Skema Data (Diisi oleh Conversation 3 - Architect)
 *Rancangan alur sistem, struktur tabel/database, dan daftar file yang harus dibuat/dieksekusi oleh Coder:*
@@ -1013,6 +1013,12 @@ Sistem hak akses modular berbasis centang (checkbox) yang dapat dikelola oleh Ad
 - [ ] **[CATATAN] [DEV_SYNC.md bagian 1.C]**: Blueprint awal menyebut route `/cuti/rekap`, namun rekap terintegrasi pada `/cuti/saldo` dan `/cetak/rekap-cuti`.
 
 ## 5. Riwayat Selesai (Resolved)
+- [x] **[VERIFIKASI QA - Migrasi Domain Produksi ke `https://sipeti-desdm.vercel.app`] [2026-12-03]**:
+  - **Audit Kode & Dokumentasi (`git grep`):** Terkonfirmasi **0 sisa alamat lama `cuti-esdm.vercel.app`** di seluruh kode aplikasi (`app/`, `components/`, `lib/`, `server/`, `tests/`); `server/auth/google.ts` dan `server/auth/csrf.ts` otomatis membaca `APP_URL` sehingga nol perubahan kode diperlukan. Hanya 2 baris contoh panduan Google Cloud di `README.md` (baris 102–103) yang masih menyebut alamat lama (disarankan diperbarui bila diinginkan).
+  - **Uji Browser Langsung Produksi (`https://sipeti-desdm.vercel.app`, Laptop `1280×800` & HP `390×844` — 100% Hanya Baca, 0 Error `404`, 0 Galat Konsol, 0 Gagal HTTP `>= 400`, 0 Perubahan Data):**
+    - **Akses Utama, Tema Bawaan Pengunjung Baru, & Layar HP:** `https://sipeti-desdm.vercel.app/` otomatis mengarahkan ke `https://sipeti-desdm.vercel.app/login` (**HTTP `200`**, tanpa mengarah ke domain lama), tab **`Masuk · SIPETI`**, pengunjung baru langsung tampil di tema bawaan **Langit Malam** (`data-tema="langit-malam"`, `<meta name="theme-color" content="#0B1526">`), tombol **Download Aplikasi** membuka dialog **Download Aplikasi SIPETI**, `/daftar` membalas **HTTP `200`** (`Aktivasi Akun · SIPETI`), `/api/sehat` membalas **HTTP `200`** (`{"ok":true}`), halaman terproteksi (`/beranda`, `/pegawai`) tetap dialihkan aman ke `https://sipeti-desdm.vercel.app/login`, dan layar HP `390×844` bebas geseran samping (`375,2 px <= 390 px`).
+    - **Manifest PWA & 4 Ikon Resmi:** `GET /manifest.webmanifest` membalas **HTTP `200`** (`short_name: "SIPETI"`, warna `#0B1526`, 3 entri ikon) dan seluruh 4 ikon `/icons/*.png` (`192×192`, `512×512`, maskable `512×512`, `apple-touch-icon` `180×180`) seluruhnya membalas **HTTP `200`**.
+    - **Alur Login dengan Google:** Tombol **Masuk dengan Google** (`/api/auth/google?mode=masuk`) tampil aktif di `/login` dan saat diklik langsung mengarahkan ke `https://accounts.google.com`. Karena host autentikasi `accounts.google.com` diblokir oleh aturan keamanan browser otomatis AI, konfirmasi visual layar pilih akun Google (memastikan tidak muncul *Error 400: redirect_uri_mismatch*) perlu diklik 1 kali secara langsung oleh pemilik proyek di browser sendiri.
 - [x] **[VERIFIKASI QA PASCA-RILIS PRODUKSI - Rebranding "SIPETI — Sistem Informasi Pengajuan Cuti Pegawai" (`3009410`)] [2026-12-01]**:
   - **Sinkronisasi GitHub & Deploy Vercel:** `git ls-remote origin refs/heads/main` terkonfirmasi tepat pada commit **`3009410`** (`main...origin/main` sinkron) dan aktif tayang di `https://cuti-esdm.vercel.app`.
   - **Uji Browser Langsung Produksi (`https://cuti-esdm.vercel.app`, Laptop `1280×800` & HP `390×844` — 100% Hanya Baca, 0 Galat Konsol, 0 Gagal HTTP `>= 400`, 0 Perubahan Data):**

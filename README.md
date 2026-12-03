@@ -99,8 +99,8 @@ Pegawai bisa daftar, masuk, dan mengatur ulang password dengan akun Google:
 
 Pengaturan di Google Cloud Console (APIs & Services → Credentials → *OAuth client ID*, jenis *Web application*):
 
-- *Authorized JavaScript origins*: `https://cuti-esdm.vercel.app`
-- *Authorized redirect URIs*: `https://cuti-esdm.vercel.app/api/auth/google/callback`
+- *Authorized JavaScript origins*: `https://sipeti-desdm.vercel.app`
+- *Authorized redirect URIs*: `https://sipeti-desdm.vercel.app/api/auth/google/callback`
 - Layar persetujuan (OAuth consent screen): jenis *External*, scope `openid`, `email`, `profile`, lalu *Publish app*.
 
 Isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` di environment (Vercel / `.env`). Selama kosong, tombol Google disembunyikan dan login NIP + password tetap berjalan.
